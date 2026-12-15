@@ -26,6 +26,6 @@ VITE_PASSWORDLESS_API_URL=https://v4.passwordless.dev
 ### Running the project
 
 ```shell
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
