@@ -25,7 +25,10 @@ VITE_PASSWORDLESS_API_URL=https://v4.passwordless.dev
 
 ### Running the project
 
+This project uses [pnpm](https://pnpm.io/), installed through [Corepack](https://nodejs.org/api/corepack.html). You need Node.js 20 or later (see `.nvmrc` for the recommended version). Corepack reads the pinned pnpm version from `package.json`. Node.js 25 and later no longer bundle Corepack; on those versions install it first with `npm install -g corepack`.
+
 ```shell
+corepack enable
 pnpm install
-pnpm dev
+pnpm run dev
 ```

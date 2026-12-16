@@ -25,14 +25,26 @@ jobs:
       with:
         persist-credentials: false
 
-    - name: Install pnpm
-      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
+    # The matrix tests the engines.node floor (>=20) as well as the
+    # contributor default in .nvmrc (22).
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
       with:
         node-version: ${{ matrix.node-version }}
-        cache: 'pnpm'
+
+    # Must run after setup-node so Corepack's pnpm shim is first on PATH.
+    - name: Enable Corepack
+      run: corepack enable && corepack prepare --activate
+
+    - name: Get pnpm store path
+      id: pnpm-store
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache pnpm store
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-node${{ matrix.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}
 
     - name: Install dependencies
       run: pnpm install --frozen-lockfile

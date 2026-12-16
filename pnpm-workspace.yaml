@@ -1,2 +1,4 @@
+# Lifecycle scripts are denied by default. esbuild ships its platform binary via
+# optional dependencies, so its postinstall script is not needed for install or build.
 allowBuilds:
-  esbuild: true
+  esbuild: false

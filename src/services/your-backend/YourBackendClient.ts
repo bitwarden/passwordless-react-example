@@ -75,9 +75,9 @@ export default class YourBackendClient {
         }
       }
 
-      const data = await response.json();
+      const data: (Omit<CredentialResponse, 'createdAt'> & { createdAt?: string })[] = await response.json();
 
-      const credentials: CredentialResponse[] = data.map((item: any) => {
+      const credentials: CredentialResponse[] = data.map((item) => {
         return {
           ...item,
           createdAt: item.createdAt ? new Date(item.createdAt + 'Z') : undefined,
